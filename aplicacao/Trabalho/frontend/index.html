@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema Antidoping CBF</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="logo-section">
+                    <div class="logo-circle">
+                        <span class="logo-icon">⚽</span>
+                    </div>
+                    <div class="header-text">
+                        <h1>CBF - Sistema Antidoping</h1>
+                        <p class="subtitle">Controle e Acompanhamento</p>
+                    </div>
+                </div>
+                <div class="header-badge">
+                    <span>CBF</span>
+                </div>
+            </div>
+        </header>
+
+        <nav class="tabs">
+            <button class="tab-btn active" onclick="showTab('cadastro', this)">
+                <span class="tab-icon">👤</span>
+                <span class="tab-text">Cadastrar Atleta</span>
+            </button>
+            <button class="tab-btn" onclick="showTab('teste', this)">
+                <span class="tab-icon">🧪</span>
+                <span class="tab-text">Registrar Teste</span>
+            </button>
+            <button class="tab-btn" onclick="showTab('consulta', this)">
+                <span class="tab-icon">🔍</span>
+                <span class="tab-text">Consultar</span>
+            </button>
+            <button class="tab-btn" onclick="showTab('relatorio', this)">
+                <span class="tab-icon">📊</span>
+                <span class="tab-text">Relatórios</span>
+            </button>
+        </nav>
+
+        <!-- TAB: Cadastro de Atleta -->
+        <div id="cadastro" class="tab-content active">
+            <div class="tab-header">
+                <h2><span class="section-icon">👤</span> Cadastrar Atleta</h2>
+                <p class="section-description">Cadastro de novos atletas no sistema</p>
+            </div>
+            <form id="formAtleta" onsubmit="cadastrarAtleta(event)">
+                <div class="form-group">
+                    <label>Nome Completo *</label>
+                    <input type="text" id="nome" required>
+                </div>
+                <div class="form-group">
+                    <label>CPF *</label>
+                    <input type="text" id="cpf" required placeholder="000.000.000-00" maxlength="14">
+                </div>
+                <div class="form-group">
+                    <label>Data de Nascimento *</label>
+                    <input type="date" id="data_nascimento" required>
+                </div>
+                <div class="form-group">
+                    <label>Clube</label>
+                    <input type="text" id="clube">
+                </div>
+                <div class="form-group">
+                    <label>Federação</label>
+                    <input type="text" id="federacao">
+                </div>
+                <div class="form-group">
+                    <label>Posição</label>
+                    <input type="text" id="posicao" placeholder="Ex: Atacante, Goleiro">
+                </div>
+                <button type="submit" class="btn-primary">Cadastrar Atleta</button>
+            </form>
+            <div id="mensagemAtleta" class="mensagem"></div>
+        </div>
+
+        <!-- TAB: Registro de Teste -->
+        <div id="teste" class="tab-content">
+            <div class="tab-header">
+                <h2><span class="section-icon">🧪</span> Registrar Teste</h2>
+                <p class="section-description">Registro de testes antidoping</p>
+            </div>
+            <form id="formTeste" onsubmit="registrarTeste(event)">
+                <div class="form-group">
+                    <label>Atleta *</label>
+                    <select id="atleta_id" required>
+                        <option value="">Selecione um atleta</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Data do Teste *</label>
+                    <input type="date" id="data_teste" required>
+                </div>
+                <div class="form-group">
+                    <label>Tipo de Teste *</label>
+                    <select id="tipo_teste" required>
+                        <option value="">Selecione</option>
+                        <option value="Urina">Urina</option>
+                        <option value="Sangue">Sangue</option>
+                        <option value="Saliva">Saliva</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Resultado *</label>
+                    <select id="resultado" required>
+                        <option value="">Selecione</option>
+                        <option value="Negativo">Negativo</option>
+                        <option value="Positivo">Positivo</option>
+                        <option value="Pendente">Pendente</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Laboratório</label>
+                    <input type="text" id="laboratorio">
+                </div>
+                <div class="form-group">
+                    <label>Observações</label>
+                    <textarea id="observacoes" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary">Registrar Teste</button>
+            </form>
+            <div id="mensagemTeste" class="mensagem"></div>
+        </div>
+
+        <!-- TAB: Consulta -->
+        <div id="consulta" class="tab-content">
+            <div class="tab-header">
+                <h2><span class="section-icon">🔍</span> Consultar</h2>
+                <p class="section-description">Consulta de atletas e testes</p>
+            </div>
+            <div class="search-bar">
+                <button onclick="carregarAtletas()" class="btn-secondary">Atualizar Lista</button>
+            </div>
+            <div id="listaAtletas" class="lista"></div>
+        </div>
+
+        <!-- TAB: Relatórios -->
+        <div id="relatorio" class="tab-content">
+            <div class="tab-header">
+                <h2><span class="section-icon">📊</span> Relatórios</h2>
+                <p class="section-description">Relatórios e estatísticas do sistema</p>
+            </div>
+            <div style="display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap;">
+                <button onclick="gerarRelatorio()" class="btn-primary">Gerar Relatório</button>
+                <button onclick="exportarBackup()" class="btn-secondary">💾 Exportar Backup JSON</button>
+                <button onclick="visualizarJSON()" class="btn-secondary">👁️ Visualizar JSON</button>
+            </div>
+            <div id="relatorioContent" class="relatorio"></div>
+            <div id="jsonContent" style="display: none; margin-top: 20px;">
+                <h3 style="margin-bottom: 10px; color: var(--cbf-blue);">Dados em JSON:</h3>
+                <pre id="jsonDisplay" style="background: #f8f9fa; padding: 15px; border-radius: 8px; border: 1px solid var(--cbf-border); overflow-x: auto; max-height: 500px; overflow-y: auto;"></pre>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
